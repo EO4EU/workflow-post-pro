@@ -1,0 +1,5 @@
+export ELASTIC_USERNAME=$(pass eo4eu/dev-opensearch-username)
+export ELASTIC_PASSWORD=$(pass eo4eu/dev-opensearch-password)
+export OPENSEARCH_CLIENT_ID=$(pass eo4eu/dev-opensearch-client-id)
+export OPENSEARCH_CLIENT_SECRET=$(pass eo4eu/dev-opensearch-client-secret)
+export PYTHONPATH=$(readlink -f "../..")

@@ -1,0 +1,10 @@
+.venv
+.edit-venv
+*__pycache__
+*.egg-info
+*.lock
+build/build/libs
+build/tests/mock/*.yaml
+build/tests/mock/.config
+build/tests/opensearch
+legacy

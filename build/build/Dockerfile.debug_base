@@ -1,0 +1,18 @@
+FROM registry.apps.eo4eu.eu/eo4eu/eo4eu-provision-handler/utils/base-images/alpine-kafka-python:3.12
+
+WORKDIR /app
+
+COPY build/libs/eo4eu-base-utils /build/eo4eu-base-utils
+COPY build/libs/eo4eu-comm-utils /build/eo4eu-comm-utils
+COPY build/libs/eo4eu-data-utils /build/eo4eu-data-utils
+
+COPY post_pro post_pro
+COPY build/requirements.txt requirements.txt
+
+RUN pip install --no-cache-dir 'elasticsearch==7.8.0' \
+                               'lxml==5.3.0' \
+                               'numpy<2.0' \
+                               'pandas==2.2.3' &&\
+    pip install --no-cache-dir -e /build/eo4eu-base-utils && \
+    pip install --no-cache-dir -e /build/eo4eu-comm-utils[full] && \
+    pip install --no-cache-dir -e /build/eo4eu-data-utils[s3]

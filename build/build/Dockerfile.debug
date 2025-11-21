@@ -1,0 +1,17 @@
+FROM registry.apps.eo4eu.eu/eo4eu/eo4eu-provision-handler/post-pro/base:debug
+
+ARG BASE_TAG
+ENV APP_ENVIRON=${BASE_TAG}
+ARG APP_VERSION
+ENV APP_VERSION=${APP_VERSION}
+
+COPY build/libs/eo4eu-base-utils /build/eo4eu-base-utils
+COPY build/libs/eo4eu-comm-utils /build/eo4eu-comm-utils
+COPY build/libs/eo4eu-data-utils /build/eo4eu-data-utils
+
+WORKDIR /app
+
+COPY post_pro post_pro
+
+CMD [ "python3", "-m", "post_pro.app" ]
+

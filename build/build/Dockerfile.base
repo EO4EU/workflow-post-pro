@@ -1,0 +1,8 @@
+FROM registry.apps.eo4eu.eu/eo4eu/eo4eu-provision-handler/utils/base-images/alpine-kafka-python:3.12
+
+WORKDIR /app
+
+COPY post_pro post_pro
+COPY build/requirements.txt requirements.txt
+
+RUN python3 -m pip install -r requirements.txt

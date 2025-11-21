@@ -1,0 +1,8 @@
+export AWS_ACCESS_KEY_ID=$(pass eo4eu/dev-aws-access-key-id)
+export AWS_SECRET_ACCESS_KEY=$(pass eo4eu/dev-aws-secret-access-key)
+export S3_REGION_NAME=us-east-1
+export S3_ENDPOINT_URL=$(pass eo4eu/dev-endpoint-url)
+export GITLAB_USERNAME=apogr
+export GITLAB_TOKEN=$(pass eo4eu/read-reg-pat)
+export ELASTIC_USERNAME=$(pass eo4eu/dev-opensearch-client-id)
+export ELASTIC_PASSWORD=$(pass eo4eu/dev-opensearch-client-secret)
